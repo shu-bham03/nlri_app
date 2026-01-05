@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 4 78% 57%; /* Deep Orange-Red like CVRU */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 70% 20%; /* Deep Navy Blue */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 43 96% 56%; /* Gold/Yellow accent */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 4 78% 57%;
+    --radius: 0.5rem;
+    --success: 142 71% 45%; /* Green for campus/success */
+    --success-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 220 70% 8%; /* Dark navy background */
+    --foreground: 210 40% 98%;
+    --card: 220 65% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 65% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 4 78% 57%; /* Keep orange-red */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 60% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 55% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 43 96% 56%; /* Gold accent */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 55% 20%;
+    --input: 220 55% 20%;
+    --ring: 4 78% 57%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
