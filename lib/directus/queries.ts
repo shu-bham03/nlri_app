@@ -30,7 +30,6 @@ export async function getBlogs(limit?: number) {
       sort: ['-date_created'],
     })
   )
-  console.log('items',items)
   return items
 }
 
@@ -49,10 +48,9 @@ export async function getBlogBySlug(slug: string) {
   }
 
   // Fetch all blogs and find by generating slug from title
-  // Since slug field doesn't exist in Directus, we match based on generated slug
   const allBlogs = await client.request(
     readItems('blogs', {
-      limit: 1,
+      limit: -1,
     })
   )
 
@@ -61,7 +59,7 @@ export async function getBlogBySlug(slug: string) {
     const generatedSlug = b.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+      .replace(/^-+|-+$/g, '')
     return generatedSlug === slug
   })
 
@@ -89,15 +87,35 @@ export async function getDepartments() {
 
 export async function getDepartmentBySlug(slug: string) {
   const client = await getDirectusClient()
-  const departments = await client.request(
+
+  // First check if slug looks like a UUID and try to fetch by ID
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (uuidRegex.test(slug)) {
+    try {
+      const department = await client.request(readItem('department', slug))
+      return department
+    } catch {
+      // Continue to name-based slug matching if UUID fetch fails
+    }
+  }
+
+  // Fetch all departments and find by generating slug from name
+  const allDepartments = await client.request(
     readItems('department', {
-      filter: {
-        slug: { _eq: slug },
-      },
-      limit: 1,
+      limit: -1,
     })
   )
-  return departments[0] || null
+
+  const matchedDepartment = allDepartments.find((d: any) => {
+    if (!d.name) return false
+    const generatedSlug = d.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+    return generatedSlug === slug
+  })
+
+  return matchedDepartment || null
 }
 
 export async function getDepartmentById(id: string) {
@@ -112,24 +130,45 @@ export async function getDepartmentById(id: string) {
  */
 export async function getPrograms() {
   const client = await getDirectusClient()
-  return client.request(
+  const programs = await client.request(
     readItems('programs', {
       limit: -1,
     })
   )
+  return programs
 }
 
 export async function getProgramBySlug(slug: string) {
   const client = await getDirectusClient()
-  const programs = await client.request(
-    readItems('programs', {slug,
-      limit: 1,
-      cache: true,
-      cache_ttl: REVALIDATE.HOUR,
+
+  // First check if slug looks like a UUID and try to fetch by ID
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (uuidRegex.test(slug)) {
+    try {
+      const program = await client.request(readItem('programs', slug))
+      return program
+    } catch {
+      // Continue to title-based slug matching if UUID fetch fails
+    }
+  }
+
+  // Fetch all programs and find by generating slug from title
+  const allPrograms = await client.request(
+    readItems('programs', {
+      limit: -1,
     })
   )
-  console.log('program123', programs)
-  return programs[0] || null
+
+  const matchedProgram = allPrograms.find((p: any) => {
+    if (!p.title) return false
+    const generatedSlug = p.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+    return generatedSlug === slug
+  })
+
+  return matchedProgram || null
 }
 
 export async function getProgramById(id: string) {
@@ -144,7 +183,7 @@ export async function getCourses() {
   return getPrograms()
 }
 
-export async function getCourseBySlug(slug: string) { debugger
+export async function getCourseBySlug(slug: string) {
   return getProgramBySlug(slug)
 }
 
@@ -164,7 +203,7 @@ export async function getEnquiries(limit?: number, status?: string) {
     filter.status = { _eq: status }
   }
   return client.request(
-    readItems('enquiry', {
+    readItems('enquiry_form', {
       filter,
       limit: limit || -1,
       sort: ['-date_created'],
@@ -174,15 +213,14 @@ export async function getEnquiries(limit?: number, status?: string) {
 
 export async function getEnquiryById(id: string) {
   const client = await getDirectusClient()
-  return client.request(readItem('enquiry', id))
+  return client.request(readItem('enquiry_form', id))
 }
 
 export async function getAbout() {
   const client = await getDirectusClient()
   const aboutItems = await client.request(readItems('news', {
-      limit: -1, // Assuming 'about' is a singleton, get the first item
-    }))
-    console.log('abb', aboutItems)
+    limit: -1, // Assuming 'about' is a singleton, get the first item
+  }))
   return aboutItems[0] || null
 }
 

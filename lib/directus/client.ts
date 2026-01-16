@@ -7,7 +7,7 @@ export interface DirectusSchema {
   blogs: Blog[]
   department: Department[]
   programs: Program[]
-  enquiry: Enquiry[]
+  enquiry_form: Enquiry[]
   curriculum: Curriculum[]
   users: DirectusUser[]
   news: News[]
@@ -178,7 +178,7 @@ const client = createDirectus<DirectusSchema>(env.NEXT_PUBLIC_DIRECTUS_URL)
 //     if (env.DIRECTUS_EMAIL && env.DIRECTUS_PASSWORD) {
 //       console.log('Logging in with email/password')
 //       const response = await client.login(env.DIRECTUS_EMAIL, env.DIRECTUS_PASSWORD)
-      
+
 //       if (!response || !response.access_token) {
 //         throw new DirectusError('Failed to authenticate with Directus')
 //       }
@@ -186,7 +186,7 @@ const client = createDirectus<DirectusSchema>(env.NEXT_PUBLIC_DIRECTUS_URL)
 //       authToken = response.access_token
 //       // Set expiry to 14 minutes (tokens usually expire in 15 minutes)
 //       tokenExpiry = Date.now() + 14 * 60 * 1000
-      
+
 //       console.log('Successfully authenticated with new token')
 //       return response.access_token
 //     }
@@ -196,11 +196,11 @@ const client = createDirectus<DirectusSchema>(env.NEXT_PUBLIC_DIRECTUS_URL)
 //     console.error('Authentication failed:', error)
 //     authToken = null
 //     tokenExpiry = null
-    
+
 //     if (error instanceof DirectusError) {
 //       throw error
 //     }
-    
+
 //     throw new DirectusError(
 //       `Failed to authenticate with Directus: ${error instanceof Error ? error.message : 'Unknown error'}`
 //     )

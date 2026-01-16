@@ -9,7 +9,7 @@ import { getCourses } from '@/lib/directus/queries'
 export default function EnquiryPage() {
   const searchParams = useSearchParams()
   const programParam = searchParams.get('program')
-  
+
   const [programs, setPrograms] = useState<any[]>([])
   const [formData, setFormData] = useState({
     name: '',
@@ -106,7 +106,7 @@ export default function EnquiryPage() {
                       <p>Thank you! Your enquiry has been submitted successfully. We&apos;ll get back to you soon.</p>
                     </div>
                   )}
-                  
+
                   {error && (
                     <div className="mb-6 rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
                       <p>{error}</p>
