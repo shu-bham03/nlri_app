@@ -2,40 +2,44 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useAuth } from '@/hooks/use-auth'
+// import { useAuth } from '@/hooks/use-auth'
 import { Card, CardContent, CardHeader, CardTitle, Badge } from '@/packages/ui'
 import { Mail, Phone, Calendar, User, FileText, Loader2 } from 'lucide-react'
 import type { Enquiry } from '@/lib/directus/client'
 
 export default function EnquiriesPage() {
-  const { user, isAuthenticated, isLoading: authLoading } = useAuth()
+  // const { user, isAuthenticated, isLoading: authLoading } = useAuth()
   const router = useRouter()
   const [enquiries, setEnquiries] = useState<Enquiry[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (!authLoading && (!isAuthenticated || (user?.role !== 'admin' && user?.role !== 'editor'))) {
-      router.push('/auth/login')
-    }
-  }, [isAuthenticated, authLoading, user, router])
+  // useEffect(() => {
+  //   if (!authLoading && (!isAuthenticated || (user?.role !== 'admin' && user?.role !== 'editor'))) {
+  //     router.push('/auth/login')
+  //   }
+  // }, [isAuthenticated, authLoading, user, router])
+
+  // useEffect(() => {
+  //   if (user && (user.role === 'admin' || user.role === 'editor')) {
+  //     fetchEnquiries()
+  //   }
+  // }, [user])
 
   useEffect(() => {
-    if (user && (user.role === 'admin' || user.role === 'editor')) {
-      fetchEnquiries()
-    }
-  }, [user])
+    fetchEnquiries()
+  }, [])
 
   const fetchEnquiries = async () => {
     try {
       setLoading(true)
       const response = await fetch('/api/enquiries')
       const result = await response.json()
-      
+
       if (!response.ok) {
         throw new Error(result.error || 'Failed to load enquiries')
       }
-      
+
       setEnquiries(result.data as Enquiry[])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load enquiries')
@@ -59,7 +63,7 @@ export default function EnquiriesPage() {
     }
   }
 
-  if (authLoading || loading) {
+  if (loading) { // authLoading ||
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-center py-12">
@@ -69,7 +73,7 @@ export default function EnquiriesPage() {
     )
   }
 
-  if (!user) return null
+  // if (!user) return null
 
   if (error) {
     return (
@@ -101,7 +105,7 @@ export default function EnquiriesPage() {
             <div className="text-2xl font-bold">{enquiries.length}</div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">New Enquiries</CardTitle>
@@ -113,7 +117,7 @@ export default function EnquiriesPage() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Resolved</CardTitle>
@@ -166,7 +170,7 @@ export default function EnquiriesPage() {
                     {enquiry.message}
                   </p>
                 </div>
-                
+
                 <div className="flex flex-wrap gap-4 pt-2 border-t">
                   <div className="flex items-center gap-2 text-sm">
                     <Mail className="h-4 w-4 text-primary" />
@@ -174,7 +178,7 @@ export default function EnquiriesPage() {
                       {enquiry.email}
                     </a>
                   </div>
-                  
+
                   {enquiry.phone && (
                     <div className="flex items-center gap-2 text-sm">
                       <Phone className="h-4 w-4 text-primary" />
@@ -183,7 +187,7 @@ export default function EnquiriesPage() {
                       </a>
                     </div>
                   )}
-                  
+
                   {enquiry.program_interest && (
                     <div className="flex items-center gap-2 text-sm">
                       <FileText className="h-4 w-4 text-primary" />

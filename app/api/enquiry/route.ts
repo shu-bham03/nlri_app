@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     // Create enquiry in Directus
     const client = await getDirectusClient()
     const enquiry = await client.request(
-      createItem('enquiry', {
+      createItem('enquiry_form', {
         name,
         email: email || null,
         phone,
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error creating enquiry:', error)
     return NextResponse.json(
-      { 
+      {
         error: 'Failed to submit enquiry. Please try again later.',
         details: error instanceof Error ? error.message : 'Unknown error'
       },

@@ -14,6 +14,7 @@ const navigation = [
   { name: 'About', href: '/about' },
   { name: 'Courses', href: '/courses' },
   { name: 'Faculty', href: '/faculty' },
+  { name: 'Department', href: '/department' },
   { name: 'Blogs', href: '/blogs' },
   { name: 'Events', href: '/events' },
   { name: 'Notices', href: '/notices' },
@@ -35,7 +36,13 @@ export function Navbar() {
       <nav className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <Image className='w-[4rem]' src="/images/nlr.png" alt="NLRI Logo" width={40} height={40} />
+          <Image
+            className="w-[4rem]"
+            src="/images/nlr.png"
+            alt="NLRI Logo"
+            width={40}
+            height={40}
+          />
           {/* <span className="text-2xl font-bold text-primary">NLRI</span> */}
         </Link>
 
@@ -58,7 +65,7 @@ export function Navbar() {
         {/* Right Side Actions */}
         <div className="flex items-center gap-4">
           <ThemeToggle />
-          
+
           <Link href="/dashboard/admin">
             <Button variant="outline" size="sm">
               Dashboard
